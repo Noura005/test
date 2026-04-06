@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Noura Location</title>
+</head>
+<body style="text-align:center; font-family:sans-serif;">
+
+<h2>📍 Noura Location</h2>
+<button onclick="sendLocation()">Send My Location</button>
+<p id="status"></p>
+
+<script>
+function sendLocation() {
+  if (navigator.geolocation) {
+    navigator.geolocation.getCurrentPosition(sendToBlynk, error);
+  } else {
+    document.getElementById("status").innerHTML = "❌ GPS not supported";
+  }
+}
+
+function sendToBlynk(position) {
+  let lat = position.coords.latitude;
+  let lon = position.coords.longitude;
+
+  let token = "iNALLgw8ygzBifKR0TpkZPBmzRreSZTY"; 
+
+  let url = `https://blynk.cloud/external/api/update?token=${token}&V0=${lat},${lon}`;
+
+  fetch(url)
+    .then(() => {
+      document.getElementById("status").innerHTML = "✅ Sent!";
+    })
+    .catch(() => {
+      document.getElementById("status").innerHTML = "❌ Error";
+    });
+}
+
+function error() {
+  document.getElementById("status").innerHTML = "❌ Location failed";
+}
+</script>
+
+</body>
+</html>
